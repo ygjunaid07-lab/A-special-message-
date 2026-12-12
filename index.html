@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Special Message</title>
+<style>
+:root{--cream:#fff6ec;--pink:#ffcfdf;--ink:#352b45;--gold:#ffe7a3}
+*{box-sizing:border-box}body{margin:0;background:#15152b;color:var(--cream);font-family:Georgia,serif;overflow-x:hidden}
+#movie{min-height:100svh;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at 50% 15%,#51446e 0,#25243f 48%,#111323 100%);position:relative;overflow:hidden}
+#movie:before{content:"";position:absolute;inset:0;background-image:radial-gradient(2px 2px at 20% 30%,#fff 45%,transparent 55%),radial-gradient(1px 1px at 70% 18%,#ffe8ac 45%,transparent 55%),radial-gradient(2px 2px at 82% 68%,#fff 45%,transparent 55%),radial-gradient(1px 1px at 35% 82%,#fff 45%,transparent 55%);background-size:190px 170px;opacity:.65;animation:twinkle 4s infinite alternate}
+@keyframes twinkle{to{opacity:1;transform:translateY(-8px)}}.screen{position:relative;z-index:1;width:min(760px,100%);min-height:75svh;border:1px solid #ffffff30;border-radius:28px;padding:clamp(22px,5vw,48px);background:linear-gradient(150deg,#ffffff14,#ffffff08);box-shadow:0 20px 70px #0006;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;backdrop-filter:blur(5px)}
+h1{font-size:clamp(2.2rem,7vw,4.4rem);margin:.1em 0;color:#ffe6b3;text-shadow:0 4px 25px #ffca8b55}h2{font-size:clamp(1.6rem,5vw,2.5rem);color:#ffe6b3;margin:.2em 0 .6em}p{font-size:clamp(1rem,2.8vw,1.2rem);line-height:1.7;max-width:620px}.penguin{font-size:clamp(5rem,18vw,9rem);display:inline-block;filter:drop-shadow(0 12px 15px #0005);animation:bob 2.1s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-15px) rotate(3deg)}}.happy{animation:happy .5s ease-in-out 3}@keyframes happy{50%{transform:translateY(-28px) rotate(-12deg) scale(1.1)}}.cry{filter:drop-shadow(0 0 12px #8bcfff)}.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:20px}button{border:0;border-radius:999px;padding:13px 22px;background:linear-gradient(135deg,#ffe5ad,#ffbfd4);color:#352b45;font-weight:bold;font-size:1rem;cursor:pointer;box-shadow:0 5px 18px #0003}button:active{transform:scale(.96)}button.secondary{background:#ffffff20;color:white;border:1px solid #ffffff55}.hidden{display:none!important}.quizopts{display:grid;gap:10px;width:min(500px,100%);margin:14px auto}.quizopts button{border-radius:14px;background:#ffffff17;color:#fff;border:1px solid #ffffff42}.quizopts button:hover{background:#ffffff30}.photo{width:min(420px,100%);max-height:48vh;object-fit:contain;border-radius:18px;border:3px solid #ffe5ad;box-shadow:0 10px 35px #0007;margin:10px}.lantern{font-size:2.7rem;display:inline-block;animation:float 5s ease-in-out infinite;margin:10px}@keyframes float{50%{transform:translateY(-35px) rotate(5deg)}}.letter{text-align:left;white-space:pre-line;background:#fff9ed;color:#4a3b4b;padding:22px;border-radius:14px;max-height:52vh;overflow:auto;line-height:1.65;width:100%;font-family:Georgia,serif}.tiny{font-size:.85rem;opacity:.75}.stars{font-size:2rem;letter-spacing:8px;animation:twinkle 1.5s infinite alternate}
+</style></head>
+<body>
+<main id="movie"><section class="screen">
+<div id="penguin" class="penguin">🐧</div>
+<div id="scene"></div>
+<div class="actions" id="controls"></div>
+</section></main>
+<audio id="bgm" loop preload="auto" src="assets/audio/background.mp3"></audio>
+<audio id="sfx" preload="auto"></audio>
+<script>
+const scene=document.getElementById('scene'), controls=document.getElementById('controls'), penguin=document.getElementById('penguin');
+const sfx=document.getElementById('sfx'), bgm=document.getElementById('bgm');
+function sound(file){sfx.pause();sfx.src='assets/audio/'+file;sfx.currentTime=0;sfx.play().catch(()=>{});}
+function btn(label,fn,secondary=false){let b=document.createElement('button');b.textContent=label;if(secondary)b.className='secondary';b.onclick=()=>{sound('button_tap.wav');fn()};controls.appendChild(b)}
+function setScene(html,buttons=[]){scene.innerHTML=html;controls.innerHTML='';buttons.forEach(x=>btn(x[0],x[1],x[2]));}
+function startMusic(){bgm.volume=.38;bgm.play().catch(()=>{});}
+function intro(){sound('opening_chime.wav');penguin.className='penguin';setScene(`<h1>A Special Message</h1><p>Some stories are made of little moments, warm memories, and a little bit of magic.</p><div class="stars">✦ ✧ ✦</div><p class="tiny">A little movie made with love.</p>`,[['Begin the movie ✨',adventure]]);}
+function adventure(){sound('winter_wind.wav');penguin.textContent='🐧';penguin.className='penguin';setScene(`<h2>The Little Star</h2><p>On a quiet winter night, a tiny star slipped from the sky and landed softly in the snow.</p><p>A curious little penguin found it. The star was cold and its light was fading, so the penguin carried it gently through the snowy night, searching for a place where it could shine again.</p><p>With every careful step, the little star glowed a little brighter. Sometimes the smallest kindness can bring back the brightest light.</p>`,[['Continue ❄️',birthday]]);}
+function birthday(){sound('birthday_chime.wav');penguin.className='penguin happy';setScene(`<h2>A Birthday Wish 🎂</h2><div style="font-size:5rem">🎂</div><p>A little cake, a little wish, and a whole lot of happiness. Tap the cake to blow out the candles!</p><button id="blow">🕯️ Blow the candles</button>`,[['Next scene 💗',quizIntro]]);document.getElementById('blow').onclick=()=>{sound('birthday_chime.wav');document.querySelector('#scene div').textContent='🎂✨';document.querySelector('#scene p').textContent='Wish made! May your day be full of smiles and beautiful surprises.';};}
+const qs=[
+['On which social media platform did we start talking?',['Instagram','TikTok','Facebook','Snapchat'],1],
+['Where did we have our first kiss?',['School','Park','Home','Cafe'],0],
+['Who loved more?',['Me','Her ❤️'],1],
+['Who cries more?',['Me','Her 🥺'],1],
+['Who says sorry first after a fight?',['Him','Her'],0],
+['Who is more childish and playful?',['Him 😂','Her'],0],
+['Where did we go for our first outdoor date?',['Kalika Simsar','Nichaghodi Simsar','Salbari','Chiyabagan'],1],
+['What did I used to call you the most?',['Fullandevi 😂','Thuskiboom 💥','Tuna 🐟','Pagal 🤣'],-1],
+['Some memories never fade because…',['They make us smile','They live in our hearts','They remind us of someone special ❤️','They become part of our story'],2]
+];
+const captions=['A little moment I will always keep close. 🤍','Some memories make ordinary days feel magical. ✨','A smile worth remembering. 💗','One of those moments that stays in the heart.','A beautiful memory, just as it is. 🥹','Even the little things become special.','A moment I am glad we shared. 🤍','A memory that still brings a smile.','Some moments never lose their sparkle. ✨'];
+let qi=0;
+function quizIntro(){qi=0;penguin.textContent='🐧';penguin.className='penguin';sound('scene_whoosh.wav');setScene(`<h2>Little Memory Journey 🌟</h2><p>Nine little questions are waiting. Each answer opens a memory.</p>`,[['Let's play 💕',question]]);}
+function question(){if(qi>=9){lanterns();return;}penguin.className='penguin';let [q,opts]=[qs[qi][0],qs[qi][1]];let html=`<p class="tiny">MEMORY ${qi+1} OF 9</p><h2>${q}</h2><div class="quizopts">${opts.map((o,i)=>`<button data-i="${i}">${o}</button>`).join('')}</div>`;setScene(html);document.querySelectorAll('.quizopts button').forEach(b=>b.onclick=()=>{sound('button_tap.wav');let v=+b.dataset.i;let ok=qi===7?(v===0||v===1):v===qs[qi][2];if(ok){sound('correct_kiss.wav');penguin.textContent='😘';penguin.className='penguin happy';showPhoto(qi);}else{sound('wrong_sad.wav');penguin.textContent='🐧💧';penguin.className='penguin cry';setScene(`<h2>Oops! Try again 🥺</h2><p>Your little penguin is crying. Give it another try!</p>`,[['Try again',question]]);}});}
+function showPhoto(n){setScene(`<h2>Memory unlocked! ✨</h2><img class="photo" src="assets/photos/photo${n+1}.jpg" alt="Memory ${n+1}" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<p class=\\'tiny\\'>Add your photo${n+1}.jpg to assets/photos to reveal this memory.</p>')"><p>${captions[n]}</p><div class="stars">✦ ✧ ✦</div>`,[['Next memory',()=>{qi++;question()}]]);}
+function lanterns(){sound('lantern_sparkle.wav');penguin.textContent='🐧';penguin.className='penguin happy';setScene(`<h2>Lanterns for You 🏮</h2><div><span class="lantern">🏮</span><span class="lantern">🏮</span><span class="lantern">🏮</span></div><p>May every little hope find its way into the sky. May life bring you gentle days, bright beginnings, and reasons to smile.</p><p>Happy Birthday! 🤍</p>`,[['A little letter 💌',showLetter]]);}
+const letterText=`Hey 🤍
+
+I don't really know how to put everything into words, but there are a few things I wanted to tell you.
+
+First of all, Happy Birthday, talai! 🥀🕊️
+
+Hope ta sanchaii xas hola, mero pyaro Thuskiboom ❤️
+
+Aaja ko din taro lagi dherai special hos. I hope you smile a lot, enjoy every little moment and get everything that makes you happy.
+
+Ani euta kura, I know maile kahile kahi talai hurt gareko chhu hola. Kahile mero words le, kahile mero behaviour le. Maybe tyo bela maile realize pani garina hola, but I am genuinely sorry for that.
+
+Maile tyo euta galti garnu bhanda agadi ta sanga ekchoti kura garnu parthyo. I didn't, and I am sorry for that. Maile tyo din ta sanga kura gareko bhaye, sayad aaja hami ajhai sangai hunthim hola.
+
+Thaha chhaina maile kati choti talai naramro feel garaaye hola. Mero karan le dherai choti ghar bata gali khayau, kutai pani khayau. Tyo sabai ko lagi mutu dekhi sorry hai.
+
+You know, hamro kati kura haru chhan jun samjhada ajhai pani haso lagchha. Sano sano kura, pagalpan, jhagada, jokes, ani tyo random moments haru. I wouldn't trade those memories for anything.
+
+And one thing I want you to remember, wherever life takes us, you will always have a special place in my heart. 🤍
+
+If you are reading this, you must be emotional right now. But mero pyaro Thuskiboom ❤️💐 aaja chai please, sad nahunu hai. Talai kahile pani sad ra roeko dekhna naparos bhanne chahanchhu. Sadhai khusi rahanu, sadhai hasdai muskuraundai basnu.
+
+I will be watching over you, always and forever. And what I really wanted to say is, I still love you, Yuna. I always will, and forever. 👀✨
+
+Aaja dherai serious kura nagarum. Bhannu lai ta ajhai dherai kura haru chhan, but it's fine. It's your day, so just keep smiling, my pyaro Fullandevi. 🤍
+
+Once again, Happy Birthday! Dherai maya, dherai khusi ra dherai ramaila moments haru timro life ma aaun. 🥀🕊️`;
+function showLetter(){sound('letter_soft.wav');penguin.textContent='🐧';penguin.className='penguin';setScene(`<h2>A Few Words from My Heart 💌</h2><div class="letter">${letterText.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</div>`,[['The final wish ✨',finale]]);}
+function finale(){sound('fireworks.wav');penguin.textContent='🐧';penguin.className='penguin happy';setScene(`<div style="font-size:3rem">🎆✨🎇</div><h1>Happy Birthday!</h1><p>May your world always be filled with love, laughter, beautiful surprises, and a thousand little reasons to smile.</p><div style="font-size:3rem">💗 🕊️ 💗</div><p class="tiny">The end… but the memories stay.</p>`,[['Watch again ↻',intro]]);}
+intro();
+document.addEventListener('click',()=>{if(bgm.paused)startMusic();},{once:true});
+</script></body></html>
